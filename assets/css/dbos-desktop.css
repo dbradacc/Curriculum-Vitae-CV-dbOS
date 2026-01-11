@@ -1,0 +1,1984 @@
+/* dbos-desktop.css – desktop, windows, taskbar, start menu */
+
+/* === DESKTOP BACKGROUND ============================================ */
+#desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  color: #fff;
+  background:
+    /* Aurora effect - subtle glow at top */
+    radial-gradient(circle at 30% 10%, rgba(120, 180, 255, 0.25), transparent 55%),
+    radial-gradient(circle at 70% 0%, rgba(160, 120, 255, 0.18), transparent 50%),
+    /* Light overlay */
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.12)),
+    /* Winter wallpaper */
+    url("https://images.pexels.com/photos/691668/pexels-photo-691668.jpeg?cs=srgb&dl=pexels-eberhardgross-691668.jpg&fm=jpg") center/cover no-repeat fixed;
+  background-color: #1a3a5c;
+}
+
+/* Snowfall animation layer 1 */
+#desktop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-color: transparent;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 160px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 50px, #fff, transparent),
+    radial-gradient(1px 1px at 250px 160px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 300px 90px, #fff, transparent);
+  background-size: 320px 320px;
+  animation: snowfall 8s linear infinite;
+  opacity: 0.7;
+}
+
+/* Snowfall animation layer 2 (slower, smaller) */
+#desktop::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-color: transparent;
+  background-image:
+    radial-gradient(1px 1px at 50px 50px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 100px 150px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 180px 100px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 220px 200px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 280px 50px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 300px 300px;
+  animation: snowfall 12s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes snowfall {
+  0% {
+    background-position: 0 -100px;
+  }
+
+  100% {
+    background-position: 200px 100vh;
+  }
+}
+
+
+/* === DESKTOP ICONS ================================================= */
+#desktop-icons {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: transparent !important;
+}
+
+.desktop-icon {
+  position: absolute;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+  pointer-events: auto;
+  /* Re-enable clicks on icons */
+}
+
+.desktop-icon.is-dragging {
+  opacity: 0.8;
+  z-index: 100;
+  cursor: grabbing;
+}
+
+/* Iconița "glass" */
+.desktop-icon-image {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 4px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.desktop-icon-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Label mai lizibil */
+.desktop-icon-label {
+  font-size: 0.72rem;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.desktop-icon.is-selected .desktop-icon-label {
+  background: rgba(0, 80, 210, 0.75);
+  outline: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* === WINDOWS ======================================================= */
+
+.window {
+  position: absolute;
+  top: 110px;
+  left: 140px;
+  width: 460px;
+  min-height: 260px;
+  border-radius: 6px;
+  background: #ece9d8;
+  border: 1px solid #003399;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 16px 28px rgba(0, 0, 0, 0.8);
+  display: none;
+  /* Flexbox handled by .is-open */
+}
+
+/* visible/minimized states */
+.window.is-open {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.window.is-open.is-minimized {
+  display: none !important;
+}
+
+.window.is-maximized {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% - 36px) !important;
+  /* taskbar height */
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  z-index: 1000 !important;
+  /* Ensure on top */
+  resize: none !important;
+  transform: none !important;
+}
+
+/* Resize Grip */
+.window-resize-handle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  bottom: 0px;
+  right: 0px;
+  cursor: se-resize;
+  z-index: 9999;
+  /* Visual grip */
+  background-image: radial-gradient(circle, #444 1.5px, transparent 1.5px);
+  background-size: 4px 4px;
+  background-position: center;
+  opacity: 0.5;
+}
+
+.window-resize-handle:hover {
+  opacity: 1;
+}
+
+/* window header */
+.window-header {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 6px;
+  font-size: 0.8rem;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px solid #001a55;
+}
+
+/* unfocused header */
+.window:not(.is-focused) .window-header {
+  background: linear-gradient(90deg, #b5b9c9, #8f96aa);
+  color: #3b3f4a;
+}
+
+/* Force PDF Viewer to fill entire window (only when open AND not minimized) */
+#win-cv-viewer.is-open:not(.is-minimized) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* CV Viewer body - use explicit height calculation */
+.cv-viewer-body {
+  /* Header is 26px, so body is 100% - 26px */
+  height: calc(100% - 26px) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  background: #404040 !important;
+  flex: none !important;
+}
+
+/* CV Viewer iframe - fill the body completely */
+.cv-viewer-iframe {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+/* focused header */
+.window.is-focused .window-header {
+  background: linear-gradient(90deg, #0a246a, #3a6ea5);
+  color: #ffffff;
+}
+
+.window-header-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.window-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.window-title {
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* window controls */
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.window-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  background: linear-gradient(#fefefe, #cfcfcf);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.window-btn:hover {
+  background: linear-gradient(#ffffff, #e4e4e4);
+}
+
+.window-btn.btn-close:hover {
+  background: linear-gradient(#ff9b9b, #d9534f);
+}
+
+/* window body */
+.window-body {
+  padding: 10px 14px 12px;
+  background: #ece9d8;
+  color: #000;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.window-body h1 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.window-body h2 {
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.window-body p {
+  margin-bottom: 0.4rem;
+}
+
+.window-body ul {
+  margin-left: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.window-body li {
+  margin-bottom: 0.15rem;
+}
+
+.contact-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.contact-list li {
+  margin-bottom: 0.25rem;
+}
+
+.contact-note {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+}
+
+/* status bar */
+.window-status-bar {
+  height: 22px;
+  padding-inline: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #333;
+  background: #d4d0c8;
+  border-top: 1px solid #b6b2ab;
+}
+
+/* === TASKBAR ======================================================= */
+
+#taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 3px 5px;
+  background: linear-gradient(#245edb, #15428a);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Start button */
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 14px 5px;
+  border-radius: 18px;
+  border: 1px solid #004f00;
+  background: linear-gradient(#6dcf3f, #2b8b0b);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 1px 4px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.start-button-logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: radial-gradient(circle at top left, #ffffff, #4b9ce6);
+}
+
+.start-button:active {
+  background: linear-gradient(#2b8b0b, #1c5f07);
+  transform: translateY(1px);
+}
+
+/* taskbar apps area */
+#taskbar-apps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 6px;
+  overflow: hidden;
+}
+
+/* taskbar buttons */
+.taskbar-button {
+  min-width: 120px;
+  max-width: 180px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  background: linear-gradient(#e2e2e2, #bfbfbf);
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.taskbar-button-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+}
+
+.taskbar-button-label {
+  flex: 1;
+}
+
+.taskbar-button.is-active {
+  background: linear-gradient(#ffffff, #d5d5d5);
+  border-color: #003399;
+}
+
+/* tray / clock */
+#taskbar-tray {
+  min-width: 80px;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #e5ecff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+/* === START MENU ==================================================== */
+
+.start-menu {
+  position: absolute;
+  left: 4px;
+  bottom: 38px;
+  width: 260px;
+  display: none;
+  z-index: 40;
+}
+
+.start-menu.is-open {
+  display: block;
+}
+
+.start-menu-inner {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #0a246a;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 14px 28px rgba(0, 0, 0, 0.8);
+}
+
+.start-menu-header {
+  padding: 6px 8px;
+  background: linear-gradient(90deg, #0a246a, #3a6ea5);
+  color: #fff;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+}
+
+.start-menu-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-right: 8px;
+  object-fit: cover;
+}
+
+.start-menu-user {
+  font-weight: 700;
+}
+
+.start-menu-user-sub {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* 2-column body */
+.start-menu-body {
+  background: #f0f0f0;
+  padding: 6px;
+  display: flex;
+}
+
+.start-menu-left,
+.start-menu-right {
+  flex: 1;
+  padding: 4px;
+}
+
+.start-menu-left {
+  border-right: 1px solid #c0c0c0;
+}
+
+.start-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.start-menu-item:hover {
+  background: #cfe3ff;
+}
+
+.start-menu-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+}
+
+.start-menu-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.start-menu-label small {
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+.start-menu-all-programs {
+  margin-top: 6px;
+  padding: 4px 6px;
+  font-size: 0.8rem;
+  border-top: 1px solid #ccc;
+}
+
+/* right column quick-links */
+.start-menu-link {
+  display: block;
+  padding: 2px 4px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #000;
+  border-radius: 3px;
+}
+
+.start-menu-link:hover {
+  background: #cfe3ff;
+}
+
+.start-menu-link.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* footer */
+.start-menu-footer {
+  padding: 6px 8px;
+  background: #d4d0c8;
+  text-align: right;
+}
+
+.start-menu-footer-btn {
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  margin-left: 6px;
+  cursor: pointer;
+  color: #000;
+  text-decoration: none;
+}
+
+/* === SETTINGS FORM STYLES ========================================== */
+.settings-form label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.settings-form textarea,
+.settings-form input[type="text"],
+.settings-form input[type="email"],
+.settings-form input[type="url"] {
+  width: 100%;
+  font-size: 0.8rem;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+/* === RESPONSIVE TWEAKS ============================================= */
+@media (max-width: 900px) {
+  .window {
+    width: 92%;
+    left: 4%;
+    top: 80px;
+  }
+
+  #desktop-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .taskbar-button {
+    min-width: 90px;
+    max-width: 130px;
+  }
+}
+
+@media (max-width: 600px) {
+  #desktop-icons {
+    top: 8px;
+    left: 8px;
+  }
+}/* dbos-desktop.css – desktop, windows, taskbar, start menu */
+
+/* === DESKTOP BACKGROUND ============================================ */
+#desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  color: #fff;
+  background:
+    /* Aurora effect - subtle glow at top */
+    radial-gradient(circle at 30% 10%, rgba(120, 180, 255, 0.25), transparent 55%),
+    radial-gradient(circle at 70% 0%, rgba(160, 120, 255, 0.18), transparent 50%),
+    /* Light overlay */
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.12)),
+    /* Winter wallpaper */
+    url("https://images.pexels.com/photos/691668/pexels-photo-691668.jpeg?cs=srgb&dl=pexels-eberhardgross-691668.jpg&fm=jpg") center/cover no-repeat fixed;
+  background-color: #1a3a5c;
+}
+
+/* Snowfall animation layer 1 */
+#desktop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-color: transparent;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 160px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 50px, #fff, transparent),
+    radial-gradient(1px 1px at 250px 160px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 300px 90px, #fff, transparent);
+  background-size: 320px 320px;
+  animation: snowfall 8s linear infinite;
+  opacity: 0.7;
+}
+
+/* Snowfall animation layer 2 (slower, smaller) */
+#desktop::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-color: transparent;
+  background-image:
+    radial-gradient(1px 1px at 50px 50px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 100px 150px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 180px 100px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 220px 200px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 280px 50px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 300px 300px;
+  animation: snowfall 12s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes snowfall {
+  0% {
+    background-position: 0 -100px;
+  }
+
+  100% {
+    background-position: 200px 100vh;
+  }
+}
+
+
+/* === DESKTOP ICONS ================================================= */
+#desktop-icons {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: transparent !important;
+}
+
+.desktop-icon {
+  position: absolute;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+  pointer-events: auto;
+  /* Re-enable clicks on icons */
+}
+
+.desktop-icon.is-dragging {
+  opacity: 0.8;
+  z-index: 100;
+  cursor: grabbing;
+}
+
+/* Iconița "glass" */
+.desktop-icon-image {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 4px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.desktop-icon-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Label mai lizibil */
+.desktop-icon-label {
+  font-size: 0.72rem;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.desktop-icon.is-selected .desktop-icon-label {
+  background: rgba(0, 80, 210, 0.75);
+  outline: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* === WINDOWS ======================================================= */
+
+.window {
+  position: absolute;
+  top: 110px;
+  left: 140px;
+  width: 460px;
+  min-height: 260px;
+  border-radius: 6px;
+  background: #ece9d8;
+  border: 1px solid #003399;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 16px 28px rgba(0, 0, 0, 0.8);
+  display: none;
+  /* Flexbox handled by .is-open */
+}
+
+/* visible/minimized states */
+.window.is-open {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.window.is-open.is-minimized {
+  display: none !important;
+}
+
+.window.is-maximized {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% - 36px) !important;
+  /* taskbar height */
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  z-index: 1000 !important;
+  /* Ensure on top */
+  resize: none !important;
+  transform: none !important;
+}
+
+/* Resize Grip */
+.window-resize-handle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  bottom: 0px;
+  right: 0px;
+  cursor: se-resize;
+  z-index: 9999;
+  /* Visual grip */
+  background-image: radial-gradient(circle, #444 1.5px, transparent 1.5px);
+  background-size: 4px 4px;
+  background-position: center;
+  opacity: 0.5;
+}
+
+.window-resize-handle:hover {
+  opacity: 1;
+}
+
+/* window header */
+.window-header {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 6px;
+  font-size: 0.8rem;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px solid #001a55;
+}
+
+/* unfocused header */
+.window:not(.is-focused) .window-header {
+  background: linear-gradient(90deg, #b5b9c9, #8f96aa);
+  color: #3b3f4a;
+}
+
+/* Force PDF Viewer to fill entire window (only when open AND not minimized) */
+#win-cv-viewer.is-open:not(.is-minimized) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* CV Viewer body - use explicit height calculation */
+.cv-viewer-body {
+  /* Header is 26px, so body is 100% - 26px */
+  height: calc(100% - 26px) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  background: #404040 !important;
+  flex: none !important;
+}
+
+/* CV Viewer iframe - fill the body completely */
+.cv-viewer-iframe {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+/* focused header */
+.window.is-focused .window-header {
+  background: linear-gradient(90deg, #0a246a, #3a6ea5);
+  color: #ffffff;
+}
+
+.window-header-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.window-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.window-title {
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* window controls */
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.window-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  background: linear-gradient(#fefefe, #cfcfcf);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.window-btn:hover {
+  background: linear-gradient(#ffffff, #e4e4e4);
+}
+
+.window-btn.btn-close:hover {
+  background: linear-gradient(#ff9b9b, #d9534f);
+}
+
+/* window body */
+.window-body {
+  padding: 10px 14px 12px;
+  background: #ece9d8;
+  color: #000;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.window-body h1 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.window-body h2 {
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.window-body p {
+  margin-bottom: 0.4rem;
+}
+
+.window-body ul {
+  margin-left: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.window-body li {
+  margin-bottom: 0.15rem;
+}
+
+.contact-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.contact-list li {
+  margin-bottom: 0.25rem;
+}
+
+.contact-note {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+}
+
+/* status bar */
+.window-status-bar {
+  height: 22px;
+  padding-inline: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #333;
+  background: #d4d0c8;
+  border-top: 1px solid #b6b2ab;
+}
+
+/* === TASKBAR ======================================================= */
+
+#taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 3px 5px;
+  background: linear-gradient(#245edb, #15428a);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Start button */
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 14px 5px;
+  border-radius: 18px;
+  border: 1px solid #004f00;
+  background: linear-gradient(#6dcf3f, #2b8b0b);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 1px 4px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.start-button-logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: radial-gradient(circle at top left, #ffffff, #4b9ce6);
+}
+
+.start-button:active {
+  background: linear-gradient(#2b8b0b, #1c5f07);
+  transform: translateY(1px);
+}
+
+/* taskbar apps area */
+#taskbar-apps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 6px;
+  overflow: hidden;
+}
+
+/* taskbar buttons */
+.taskbar-button {
+  min-width: 120px;
+  max-width: 180px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  background: linear-gradient(#e2e2e2, #bfbfbf);
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.taskbar-button-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+}
+
+.taskbar-button-label {
+  flex: 1;
+}
+
+.taskbar-button.is-active {
+  background: linear-gradient(#ffffff, #d5d5d5);
+  border-color: #003399;
+}
+
+/* tray / clock */
+#taskbar-tray {
+  min-width: 80px;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #e5ecff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+/* === START MENU ==================================================== */
+
+.start-menu {
+  position: absolute;
+  left: 4px;
+  bottom: 38px;
+  width: 260px;
+  display: none;
+  z-index: 40;
+}
+
+.start-menu.is-open {
+  display: block;
+}
+
+.start-menu-inner {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #0a246a;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 14px 28px rgba(0, 0, 0, 0.8);
+}
+
+.start-menu-header {
+  padding: 6px 8px;
+  background: linear-gradient(90deg, #0a246a, #3a6ea5);
+  color: #fff;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+}
+
+.start-menu-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-right: 8px;
+  object-fit: cover;
+}
+
+.start-menu-user {
+  font-weight: 700;
+}
+
+.start-menu-user-sub {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* 2-column body */
+.start-menu-body {
+  background: #f0f0f0;
+  padding: 6px;
+  display: flex;
+}
+
+.start-menu-left,
+.start-menu-right {
+  flex: 1;
+  padding: 4px;
+}
+
+.start-menu-left {
+  border-right: 1px solid #c0c0c0;
+}
+
+.start-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.start-menu-item:hover {
+  background: #cfe3ff;
+}
+
+.start-menu-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+}
+
+.start-menu-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.start-menu-label small {
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+.start-menu-all-programs {
+  margin-top: 6px;
+  padding: 4px 6px;
+  font-size: 0.8rem;
+  border-top: 1px solid #ccc;
+}
+
+/* right column quick-links */
+.start-menu-link {
+  display: block;
+  padding: 2px 4px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #000;
+  border-radius: 3px;
+}
+
+.start-menu-link:hover {
+  background: #cfe3ff;
+}
+
+.start-menu-link.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* footer */
+.start-menu-footer {
+  padding: 6px 8px;
+  background: #d4d0c8;
+  text-align: right;
+}
+
+.start-menu-footer-btn {
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  margin-left: 6px;
+  cursor: pointer;
+  color: #000;
+  text-decoration: none;
+}
+
+/* === SETTINGS FORM STYLES ========================================== */
+.settings-form label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.settings-form textarea,
+.settings-form input[type="text"],
+.settings-form input[type="email"],
+.settings-form input[type="url"] {
+  width: 100%;
+  font-size: 0.8rem;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+/* === RESPONSIVE TWEAKS ============================================= */
+@media (max-width: 900px) {
+  .window {
+    width: 92%;
+    left: 4%;
+    top: 80px;
+  }
+
+  #desktop-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .taskbar-button {
+    min-width: 90px;
+    max-width: 130px;
+  }
+}
+
+@media (max-width: 600px) {
+  #desktop-icons {
+    top: 8px;
+    left: 8px;
+  }
+}/* dbos-desktop.css – desktop, windows, taskbar, start menu */
+
+/* === DESKTOP BACKGROUND ============================================ */
+#desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  color: #fff;
+  background:
+    /* Aurora effect - subtle glow at top */
+    radial-gradient(circle at 30% 10%, rgba(120, 180, 255, 0.25), transparent 55%),
+    radial-gradient(circle at 70% 0%, rgba(160, 120, 255, 0.18), transparent 50%),
+    /* Light overlay */
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.12)),
+    /* Winter wallpaper */
+    url("https://images.pexels.com/photos/691668/pexels-photo-691668.jpeg?cs=srgb&dl=pexels-eberhardgross-691668.jpg&fm=jpg") center/cover no-repeat fixed;
+  background-color: #1a3a5c;
+}
+
+/* Snowfall animation layer 1 */
+#desktop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-color: transparent;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 160px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 50px, #fff, transparent),
+    radial-gradient(1px 1px at 250px 160px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 300px 90px, #fff, transparent);
+  background-size: 320px 320px;
+  animation: snowfall 8s linear infinite;
+  opacity: 0.7;
+}
+
+/* Snowfall animation layer 2 (slower, smaller) */
+#desktop::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-color: transparent;
+  background-image:
+    radial-gradient(1px 1px at 50px 50px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 100px 150px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 180px 100px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 220px 200px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 280px 50px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 300px 300px;
+  animation: snowfall 12s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes snowfall {
+  0% {
+    background-position: 0 -100px;
+  }
+
+  100% {
+    background-position: 200px 100vh;
+  }
+}
+
+
+/* === DESKTOP ICONS ================================================= */
+#desktop-icons {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: transparent !important;
+}
+
+.desktop-icon {
+  position: absolute;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+  pointer-events: auto;
+  /* Re-enable clicks on icons */
+}
+
+.desktop-icon.is-dragging {
+  opacity: 0.8;
+  z-index: 100;
+  cursor: grabbing;
+}
+
+/* Iconița "glass" */
+.desktop-icon-image {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 4px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.desktop-icon-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Label mai lizibil */
+.desktop-icon-label {
+  font-size: 0.72rem;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.desktop-icon.is-selected .desktop-icon-label {
+  background: rgba(0, 80, 210, 0.75);
+  outline: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* === WINDOWS ======================================================= */
+
+.window {
+  position: absolute;
+  top: 110px;
+  left: 140px;
+  width: 460px;
+  min-height: 260px;
+  border-radius: 6px;
+  background: #ece9d8;
+  border: 1px solid #003399;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 16px 28px rgba(0, 0, 0, 0.8);
+  display: none;
+  /* Flexbox handled by .is-open */
+}
+
+/* visible/minimized states */
+.window.is-open {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.window.is-open.is-minimized {
+  display: none !important;
+}
+
+.window.is-maximized {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% - 36px) !important;
+  /* taskbar height */
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  z-index: 1000 !important;
+  /* Ensure on top */
+  resize: none !important;
+  transform: none !important;
+}
+
+/* Resize Grip */
+.window-resize-handle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  bottom: 0px;
+  right: 0px;
+  cursor: se-resize;
+  z-index: 9999;
+  /* Visual grip */
+  background-image: radial-gradient(circle, #444 1.5px, transparent 1.5px);
+  background-size: 4px 4px;
+  background-position: center;
+  opacity: 0.5;
+}
+
+.window-resize-handle:hover {
+  opacity: 1;
+}
+
+/* window header */
+.window-header {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 6px;
+  font-size: 0.8rem;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px solid #001a55;
+}
+
+/* unfocused header */
+.window:not(.is-focused) .window-header {
+  background: linear-gradient(90deg, #b5b9c9, #8f96aa);
+  color: #3b3f4a;
+}
+
+/* Force PDF Viewer to fill entire window (only when open AND not minimized) */
+#win-cv-viewer.is-open:not(.is-minimized) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* CV Viewer body - use explicit height calculation */
+.cv-viewer-body {
+  /* Header is 26px, so body is 100% - 26px */
+  height: calc(100% - 26px) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  background: #404040 !important;
+  flex: none !important;
+}
+
+/* CV Viewer iframe - fill the body completely */
+.cv-viewer-iframe {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+/* focused header */
+.window.is-focused .window-header {
+  background: linear-gradient(90deg, #0a246a, #3a6ea5);
+  color: #ffffff;
+}
+
+.window-header-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.window-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.window-title {
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* window controls */
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.window-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  background: linear-gradient(#fefefe, #cfcfcf);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.window-btn:hover {
+  background: linear-gradient(#ffffff, #e4e4e4);
+}
+
+.window-btn.btn-close:hover {
+  background: linear-gradient(#ff9b9b, #d9534f);
+}
+
+/* window body */
+.window-body {
+  padding: 10px 14px 12px;
+  background: #ece9d8;
+  color: #000;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.window-body h1 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.window-body h2 {
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.window-body p {
+  margin-bottom: 0.4rem;
+}
+
+.window-body ul {
+  margin-left: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.window-body li {
+  margin-bottom: 0.15rem;
+}
+
+.contact-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.contact-list li {
+  margin-bottom: 0.25rem;
+}
+
+.contact-note {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+}
+
+/* status bar */
+.window-status-bar {
+  height: 22px;
+  padding-inline: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #333;
+  background: #d4d0c8;
+  border-top: 1px solid #b6b2ab;
+}
+
+/* === TASKBAR ======================================================= */
+
+#taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 3px 5px;
+  background: linear-gradient(#245edb, #15428a);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Start button */
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 14px 5px;
+  border-radius: 18px;
+  border: 1px solid #004f00;
+  background: linear-gradient(#6dcf3f, #2b8b0b);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 1px 4px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.start-button-logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: radial-gradient(circle at top left, #ffffff, #4b9ce6);
+}
+
+.start-button:active {
+  background: linear-gradient(#2b8b0b, #1c5f07);
+  transform: translateY(1px);
+}
+
+/* taskbar apps area */
+#taskbar-apps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 6px;
+  overflow: hidden;
+}
+
+/* taskbar buttons */
+.taskbar-button {
+  min-width: 120px;
+  max-width: 180px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  background: linear-gradient(#e2e2e2, #bfbfbf);
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.taskbar-button-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+}
+
+.taskbar-button-label {
+  flex: 1;
+}
+
+.taskbar-button.is-active {
+  background: linear-gradient(#ffffff, #d5d5d5);
+  border-color: #003399;
+}
+
+/* tray / clock */
+#taskbar-tray {
+  min-width: 80px;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #e5ecff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+/* === START MENU ==================================================== */
+
+.start-menu {
+  position: absolute;
+  left: 4px;
+  bottom: 38px;
+  width: 260px;
+  display: none;
+  z-index: 40;
+}
+
+.start-menu.is-open {
+  display: block;
+}
+
+.start-menu-inner {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #0a246a;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 14px 28px rgba(0, 0, 0, 0.8);
+}
+
+.start-menu-header {
+  padding: 6px 8px;
+  background: linear-gradient(90deg, #0a246a, #3a6ea5);
+  color: #fff;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+}
+
+.start-menu-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-right: 8px;
+  object-fit: cover;
+}
+
+.start-menu-user {
+  font-weight: 700;
+}
+
+.start-menu-user-sub {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* 2-column body */
+.start-menu-body {
+  background: #f0f0f0;
+  padding: 6px;
+  display: flex;
+}
+
+.start-menu-left,
+.start-menu-right {
+  flex: 1;
+  padding: 4px;
+}
+
+.start-menu-left {
+  border-right: 1px solid #c0c0c0;
+}
+
+.start-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.start-menu-item:hover {
+  background: #cfe3ff;
+}
+
+.start-menu-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffffff, #ffc85a);
+}
+
+.start-menu-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.start-menu-label small {
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+.start-menu-all-programs {
+  margin-top: 6px;
+  padding: 4px 6px;
+  font-size: 0.8rem;
+  border-top: 1px solid #ccc;
+}
+
+/* right column quick-links */
+.start-menu-link {
+  display: block;
+  padding: 2px 4px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #000;
+  border-radius: 3px;
+}
+
+.start-menu-link:hover {
+  background: #cfe3ff;
+}
+
+.start-menu-link.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* footer */
+.start-menu-footer {
+  padding: 6px 8px;
+  background: #d4d0c8;
+  text-align: right;
+}
+
+.start-menu-footer-btn {
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  margin-left: 6px;
+  cursor: pointer;
+  color: #000;
+  text-decoration: none;
+}
+
+/* === SETTINGS FORM STYLES ========================================== */
+.settings-form label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.settings-form textarea,
+.settings-form input[type="text"],
+.settings-form input[type="email"],
+.settings-form input[type="url"] {
+  width: 100%;
+  font-size: 0.8rem;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+/* === RESPONSIVE TWEAKS ============================================= */
+@media (max-width: 900px) {
+  .window {
+    width: 92%;
+    left: 4%;
+    top: 80px;
+  }
+
+  #desktop-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .taskbar-button {
+    min-width: 90px;
+    max-width: 130px;
+  }
+}
+
+@media (max-width: 600px) {
+  #desktop-icons {
+    top: 8px;
+    left: 8px;
+  }
+}
